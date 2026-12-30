@@ -1,0 +1,49 @@
+{
+  "name": "dualsense-overlay-studio-desktop",
+  "version": "1.0.0",
+  "description": "Windows desktop-app wrapper voor DualSense Overlay Studio (portable .exe & installer).",
+  "main": "main.js",
+  "author": "DualSense Overlay Studio",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "nl.dualsense.overlaystudio",
+    "productName": "DualSense Overlay Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "../public/pwa-512x512.png"
+    },
+    "portable": {
+      "artifactName": "DualSense-Overlay-Studio-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "DualSense-Overlay-Studio-Setup.exe"
+    }
+  }
+}

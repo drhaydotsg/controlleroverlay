@@ -1,0 +1,40 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install and build web app
+        run: |
+          npm install
+          npm run build
+
+      - name: Copy dist into desktop folder
+        shell: pwsh
+        run: |
+          if (Test-Path desktop/dist) { Remove-Item desktop/dist -Recurse -Force }
+          Copy-Item dist -Destination desktop/dist -Recurse
+
+      - name: Build Windows portable and installer EXE
+        working-directory: desktop
+        run: |
+          npm install
+          npm run build:win
+
+      - name: Upload Windows EXE artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DualSense-Overlay-Studio-Windows-EXE
+          path: |
+            desktop/release/*.exe
